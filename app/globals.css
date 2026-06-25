@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+@theme {
+  /* Brand palette — derived from bottle + live site */
+  --color-midnight:  #0C0719;
+  --color-royal:     #2E1060;
+  --color-vivid:     #5A23A0;
+  --color-bloom:     #8B3FD8;
+  --color-mist:      #F0EBF8;
+  --color-cream:     #FAF8F3;
+  --color-gold:      #C9A227;
+  --color-gold-lt:   #E8C76A;
+  --color-amber:     #E07820;
+  --color-ink:       #0C0B14;
+  --color-slate:     #6B6680;
+  --color-white:     #FFFFFF;
+
+  /* Typography scale */
+  --font-size-2xs:   0.625rem;
+  --font-size-xs:    0.75rem;
+  --font-size-sm:    0.875rem;
+  --font-size-base:  1rem;
+  --font-size-lg:    1.125rem;
+  --font-size-xl:    1.25rem;
+  --font-size-2xl:   1.5rem;
+  --font-size-3xl:   1.875rem;
+  --font-size-4xl:   2.25rem;
+  --font-size-5xl:   3rem;
+  --font-size-6xl:   3.75rem;
+  --font-size-7xl:   4.5rem;
+  --font-size-8xl:   6rem;
+  --font-size-9xl:   8rem;
+
+  /* Spacing */
+  --spacing-section: 7rem;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-urbanist);
+  --font-body:    var(--font-inter);
+}
+
+/* ─── Base ───────────────────────────────────────────────────────── */
+/* Note: box-sizing/margin/padding reset is handled by Tailwind preflight */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Custom scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-midnight); }
+::-webkit-scrollbar-thumb { background: var(--color-vivid); border-radius: 3px; }
+
+/* ─── Selection ──────────────────────────────────────────────────── */
+::selection {
+  background: var(--color-bloom);
+  color: #fff;
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────── */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #C9A227 0%, #E8C76A 50%, #C9A227 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.purple-glow {
+  box-shadow: 0 0 60px -10px rgba(138, 63, 216, 0.5);
+}
+
+/* ─── Section rhythm ─────────────────────────────────────────────── */
+.section-pad {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
