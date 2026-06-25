@@ -66,8 +66,8 @@ export default function Subscribe() {
 
         <a
           href="#packs"
-          className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-body font-bold text-midnight transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
-          style={{ backgroundColor: "#C9A227", color: "#0C0719", fontSize: "1rem" }}
+          className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 sm:px-8 py-4 rounded-full font-body font-bold text-midnight transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+          style={{ backgroundColor: "#C9A227", color: "#0C0719", fontSize: "clamp(0.85rem, 2.5vw, 1rem)" }}
         >
           Subscribe — 12 Shots/Month for $39.99
           <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">

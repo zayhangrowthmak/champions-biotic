@@ -50,7 +50,7 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8">
           {[
             { label: "How It Works", href: "#how-it-works" },
-            { label: "Ingredients", href: "#ingredients" },
+            { label: "Ingredients", href: "/ingredients" },
             { label: "Reviews", href: "#reviews" },
             { label: "Events", href: "#events" },
           ].map((item) => (
@@ -100,7 +100,7 @@ export default function Header() {
         <div className="bg-midnight/98 border-t border-white/5 px-6 py-6 flex flex-col gap-5">
           {[
             { label: "How It Works", href: "#how-it-works" },
-            { label: "Ingredients", href: "#ingredients" },
+            { label: "Ingredients", href: "/ingredients" },
             { label: "Reviews", href: "#reviews" },
             { label: "Events", href: "#events" },
           ].map((item) => (

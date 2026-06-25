@@ -141,7 +141,7 @@ export default function ProductPage({
               style={{
                 background: "linear-gradient(135deg, rgba(90,35,160,0.2) 0%, rgba(12,7,25,0.6) 100%)",
                 border: "1px solid rgba(138,63,216,0.2)",
-                minHeight: "460px",
+                minHeight: "clamp(280px, 50vw, 460px)",
               }}
             >
               {/* Glow */}

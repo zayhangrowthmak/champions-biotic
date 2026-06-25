@@ -334,7 +334,137 @@ export default function Hero() {
   const dY16 = useTransform(sp, [0, 1], [18,  -170]);
 
   return (
-    <div ref={containerRef} className="relative" style={{ height: "520vh" }}>
+    <>
+      {/* ══ MOBILE HERO ═══════════════════════════════════ */}
+      <section
+        className="md:hidden relative overflow-hidden flex flex-col"
+        style={{
+          background: "radial-gradient(ellipse 120% 80% at 50% 30%, #3B1470 0%, #180838 50%, #0C0719 100%)",
+          minHeight: "100dvh",
+        }}
+      >
+        <div className="noise-overlay" />
+        <div className="relative z-10 flex flex-col items-center text-center px-6 pt-28 pb-14 flex-1">
+
+          {/* Badge */}
+          <span
+            style={{
+              display: "inline-flex", alignItems: "center", marginBottom: "1.25rem",
+              fontSize: "0.68rem", fontFamily: "var(--font-inter)", fontWeight: 600,
+              textTransform: "uppercase", letterSpacing: "0.16em",
+              padding: "5px 12px", borderRadius: "999px",
+              background: "rgba(228,120,32,0.14)", border: "1px solid rgba(228,120,32,0.38)",
+              color: "#E8A54A",
+            }}
+          >
+            Before Your First Drink
+          </span>
+
+          {/* Headline */}
+          <h1
+            style={{
+              fontFamily: "var(--font-urbanist)", fontWeight: 900, color: "white",
+              fontSize: "clamp(3rem, 16vw, 4.8rem)", letterSpacing: "-0.03em",
+              lineHeight: 0.92, margin: "0 0 1.25rem",
+            }}
+          >
+            Armor Up.
+            <br />
+            <span style={{ background: "linear-gradient(135deg, #C9A227 0%, #E8C76A 50%, #C9A227 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+              Show Up.
+            </span>
+          </h1>
+
+          {/* Stars */}
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "1.5rem" }}>
+            <div style={{ display: "flex", gap: "2px" }}>
+              {[0,1,2,3,4].map(i => (
+                <svg key={i} width="13" height="13" viewBox="0 0 14 14" fill="#C9A227">
+                  <path d="M7 1.5l1.5 3 3.3.5-2.4 2.3.6 3.3L7 9l-3 1.6.6-3.3L2.2 5l3.3-.5z"/>
+                </svg>
+              ))}
+            </div>
+            <span style={{ color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-inter)", fontSize: "0.78rem" }}>
+              4.8/5 · 2,400+ reviews
+            </span>
+          </div>
+
+          {/* Bottle image */}
+          <div style={{ position: "relative", marginBottom: "1.5rem" }}>
+            <div style={{
+              position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)",
+              width: "200px", height: "200px", borderRadius: "50%",
+              background: "radial-gradient(circle, rgba(138,63,216,0.55) 0%, transparent 70%)",
+              filter: "blur(32px)", pointerEvents: "none",
+            }} />
+            <Image
+              src="/images/bottle.png"
+              alt="Champion Biotics Healthy Liver Shot"
+              width={200}
+              height={300}
+              unoptimized
+              style={{ height: "clamp(200px, 42vw, 280px)", width: "auto", position: "relative", zIndex: 1, filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.7))" }}
+            />
+          </div>
+
+          {/* Body copy */}
+          <p style={{ color: "rgba(255,255,255,0.52)", fontFamily: "var(--font-inter)", fontSize: "0.93rem", lineHeight: 1.7, maxWidth: "320px", margin: "0 0 2rem" }}>
+            The 2oz pre-drink shot that shields your liver before alcohol hits — so you wake up sharp.
+          </p>
+
+          {/* Primary CTA */}
+          <a
+            href="#packs"
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+              width: "100%", maxWidth: "320px",
+              padding: "15px 28px", borderRadius: "999px",
+              background: "#E07820", color: "#fff",
+              fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: "1rem",
+              textDecoration: "none", marginBottom: "0.75rem",
+            }}
+          >
+            Pick Your Pack
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+
+          {/* Secondary — subscribe link */}
+          <a
+            href="#packs"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: "5px",
+              color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-inter)",
+              fontSize: "0.8rem", textDecoration: "none", marginBottom: "2.5rem",
+            }}
+          >
+            Subscribe &amp; save 17%
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+
+          {/* Micro-trust strip */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
+            {["GMP Certified", "60B CFU", "30-Day Guarantee"].map(item => (
+              <span key={item} style={{ display: "flex", alignItems: "center", gap: "4px", color: "rgba(255,255,255,0.28)", fontFamily: "var(--font-inter)", fontSize: "0.68rem" }}>
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M2 5l2 2L8 2" stroke="#C9A227" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                {item}
+              </span>
+            ))}
+          </div>
+
+        </div>
+        <div style={{ textAlign: "center", paddingBottom: "1.5rem", color: "rgba(255,255,255,0.15)", fontFamily: "var(--font-inter)", fontSize: "0.65rem", textTransform: "uppercase", letterSpacing: "0.2em" }}>
+          Scroll to explore
+        </div>
+      </section>
+
+      {/* ══ DESKTOP HERO ══════════════════════════════════ */}
+      <div ref={containerRef} className="relative hidden md:block" style={{ height: "520vh" }}>
       {/* ── Sticky viewport ───────────────────────────────── */}
       <div
         className="sticky top-0 h-screen overflow-hidden"
@@ -916,5 +1046,6 @@ export default function Hero() {
         </div>
       </div>
     </div>
+    </>
   );
 }
